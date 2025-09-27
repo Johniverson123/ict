@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Experience Filipino Stays — Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#0ea5a4; /* teal-ish */
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#f8fafc;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f172a}
+    .container{max-width:1100px;margin:32px auto;padding:0 20px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7dd3fc);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    h1{font-size:20px;margin:0}
+    .tag{color:var(--muted);font-size:14px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:center;margin-bottom:30px}
+    .hero-card{background:linear-gradient(180deg,#ffffffcc,var(--card));padding:28px;border-radius:16px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    .hero h2{margin:0 0 10px;font-size:28px}
+    .hero p{margin:0;color:var(--muted)}
+    .cta{margin-top:16px;display:flex;gap:10px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-ghost{background:transparent;border:1px solid #e6eef0;color:var(--accent)}
+
+    /* Listings */
+    .section{margin-bottom:28px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 14px rgba(2,6,23,0.04);overflow:hidden}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .card h3{margin:10px 0 6px;font-size:16px}
+    .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+
+    /* Sidebar */
+    .sidebar{background:var(--card);padding:16px;border-radius:12px}
+    .mini-list{list-style:none;padding:0;margin:0}
+    .mini-list li{padding:8px 0;border-bottom:1px dashed #eef2f7;color:var(--muted);font-size:14px}
+
+    /* Tables */
+    table{width:100%;border-collapse:collapse;background:var(--card);border-radius:8px;overflow:hidden}
+    th,td{padding:10px;border-bottom:1px solid #f1f5f9;text-align:left}
+    th{background:#f8fafc;color:var(--muted)}
+
+    footer{margin-top:30px;text-align:center;color:var(--muted);font-size:13px;padding:20px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">FS</div>
+        <div>
+          <h1>Experience Filipino Stays</h1>
+          <div class="tag">Authentic local homestays · Culture · Food · Community</div>
+        </div>
+      </div>
+      <nav>
+        <button class="btn btn-ghost" onclick="openLink()">Open Project Docs</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h2>Discover local homestays across the Philippines</h2>
+        <p>From Baguio pine cabins to Palawan beach huts — handpicked stays with cultural experiences and local food recommendations.</p>
+        <div class="cta">
+          <button class="btn btn-primary" onclick="scrollToListings()">Browse Listings</button>
+          <button class="btn" onclick="showBudget()">View Budget</button>
+        </div>
+        <div style="margin-top:18px;color:var(--muted);font-size:13px">Collaborate: <strong>Google Docs</strong> (copy & edit) • Tracking: <strong>Google Sheets</strong></div>
+      </div>
+
+      <aside class="sidebar">
+        <h4 style="margin:0 0 8px">Quick links</h4>
+        <ul class="mini-list">
+          <li>Project Doc (homepage copy)</li>
+          <li>Listings sheet</li>
+          <li>Financial plan (Sheets)</li>
+          <li>Analytics plan (Sheets)</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="section">
+      <h3 style="margin-bottom:12px">Featured Listings</h3>
+      <div id="listings" class="grid"></div>
+    </section>
+
+    <section class="section">
+      <h3 style="margin-bottom:12px">Budget & Analytics (Preview)</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px}">
+        <div>
+          <table id="budget-table">
+            <thead><tr><th>Item</th><th>Estimated Cost (PHP)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div>
+          <table id="analytics-table">
+            <thead><tr><th>Metric</th><th>Target</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3 style="margin-bottom:12px">About Us</h3>
+      <div class="hero-card">Our platform connects travelers with authentic local homestays in the Philippines. We aim to promote Filipino hospitality while supporting local communities. Content is editable via Google Docs; project numbers live on Google Sheets for transparency.</div>
+    </section>
+
+    <footer>
+      Prototype made by Lyka, Parcia, Iverson, Brent, Joren — built for class presentation.
+    </footer>
+  </div>
+
+  <script>
+    // sample listings (this would normally be rendered from a CMS)
+    const listings = [
+      {title:'Baguio Pine Cabin', location:'Baguio, Benguet', price:'₱2,500/night', img:'https://images.unsplash.com/photo-1505691723518-36a09f21f6b6?auto=format&fit=crop&w=800&q=60', tags:['mountain','cozy']},
+      {title:'Palawan Beach Hut', location:'El Nido, Palawan', price:'₱3,200/night', img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60', tags:['beach','rustic']},
+      {title:'Siargao Surf Villa', location:'Siargao, Surigao', price:'₱4,000/night', img:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=60', tags:['surf','modern']},
+      {title:'Vigan Heritage Home', location:'Vigan, Ilocos Sur', price:'₱1,800/night', img:'https://images.unsplash.com/photo-1533612608997-212b06408a7a?auto=format&fit=crop&w=800&q=60', tags:['heritage','historic']}
+    ];
+
+    const budget = [
+      {item:'Web Hosting', cost:3500},
+      {item:'Domain', cost:800},
+      {item:'Premium Plugins', cost:2000},
+      {item:'Design Assets', cost:1500},
+      {item:'Marketing Budget', cost:3000}
+    ];
+
+    const analytics = [
+      {metric:'Monthly Visitors Goal', target:'1,000'},
+      {metric:'Bounce Rate Target', target:'< 50%'},
+      {metric:'Average Session Duration', target:'3 mins'},
+      {metric:'Sign-ups Goal', target:'100'}
+    ];
+
+    function renderListings(){
+      const container = document.getElementById('listings');
+      container.innerHTML = '';
+      listings.forEach(l => {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.innerHTML = `\n          <img src="${l.img}" alt="${l.title}">\n          <h3>${l.title}</h3>\n          <div class='meta'><span>${l.location}</span><strong>${l.price}</strong></div>\n        `;
+        container.appendChild(el);
+      });
+    }
+
+    function renderTables(){
+      const bt = document.querySelector('#budget-table tbody');
+      bt.innerHTML = '';
+      budget.forEach(b => {
+        const row = document.createElement('tr');
+        row.innerHTML = `<td>${b.item}</td><td>₱${b.cost.toLocaleString()}</td>`;
+        bt.appendChild(row);
+      });
+
+      const at = document.querySelector('#analytics-table tbody');
+      at.innerHTML = '';
+      analytics.forEach(a => {
+        const row = document.createElement('tr');
+        row.innerHTML = `<td>${a.metric}</td><td>${a.target}</td>`;
+        at.appendChild(row);
+      });
+    }
+
+    function scrollToListings(){
+      document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+    }
+
+    function showBudget(){
+      alert('Budget preview will appear on the page. Scroll down to "Budget & Analytics".');
+      scrollToListings();
+    }
+
+    function openLink(){
+      // replace these placeholders with your actual Google Doc / Sheet links
+      const docLink = 'https://docs.google.com/document/d/PLACEHOLDER';
+      const sheetLink = 'https://docs.google.com/spreadsheets/d/PLACEHOLDER';
+      const choice = confirm('Open project Google Doc? Click OK for Doc, Cancel for Sheets.');
+      window.open(choice ? docLink : sheetLink, '_blank');
+    }
+
+    // initial render
+    renderListings();
+    renderTables();
+  </script>
+</body>
+</html>
